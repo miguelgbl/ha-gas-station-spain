@@ -1,0 +1,17 @@
+find_nearby:
+  name: Find nearby gas stations
+  description: Searches for the cheapest gas stations within a radius of a location.
+  fields:
+    location:
+      description: "La entidad con la geolocalización a usar como centro de búsqueda."
+      example: "device_tracker.coche"
+      selector:
+        entity:
+    radius:
+      description: "El radio de búsqueda en kilómetros."
+      example: 5
+      selector:
+        number:
+          min: 1
+          max: 50
+          unit_of_measurement: km
