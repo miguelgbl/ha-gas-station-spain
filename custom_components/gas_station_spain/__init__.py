@@ -1,19 +1,45 @@
 """Gas Station Spain"""
 
 from __future__ import annotations
-
+import logging # <-- ADDED
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 
 from .const import (
+    DOMAIN, # <-- ADDED (Important for the service)
     CONF_FIXED_DISCOUNT,
     CONF_PERCENTAGE_DISCOUNT,
     CONF_SHOW_IN_MAP,
 )
 
 PLATFORMS: list[Platform] = [Platform.SENSOR]
+_LOGGER = logging.getLogger(__name__) # <-- ADDED
+
+
+async def async_setup(hass: HomeAssistant, config: dict) -> bool:
+    """Set up the component."""
+    # This function is executed when Home Assistant loads the component.
+
+    async def handle_find_nearby(call):
+        """Handle the find_nearby service call."""
+        location_entity_id = call.data.get("location")
+        radius = call.data.get("radius")
+
+        _LOGGER.info(
+            "Service find_nearby called. Entity: %s, Radius: %s km",
+            location_entity_id,
+            radius,
+        )
+
+        # --- Future search logic will go here ---
+
+    hass.services.async_register(
+        DOMAIN, "find_nearby", handle_find_nearby
+    )
+
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
