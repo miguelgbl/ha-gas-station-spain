@@ -13,8 +13,6 @@ from .const import (
     CONF_SHOW_IN_MAP,
 )
 
-_LOGGER = logging.getLogger(__name__)
-
 PLATFORMS: list[Platform] = [Platform.SENSOR]
 
 
@@ -23,23 +21,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_async_update_options))
-
-    async def handle_find_nearby(call):
-        """Handle the find_nearby service call."""
-        location_entity_id = call.data.get("location")
-        radius = call.data.get("radius")
-        
-        _LOGGER.info(
-            "Service find_nearby called. Entity: %s, Radius: %s km",
-            location_entity_id,
-            radius,
-        )
-        
-        # --- Future search logic will go here ---
-
-    hass.services.async_register(
-        DOMAIN, "find_nearby", handle_find_nearby
-    )
     return True
 
 
